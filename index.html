@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Little Thinker — a question game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Little Thinker home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5.5c-7.5 0-13 5.2-13 12.2 0 4.3 2 7.4 5.3 9.7 1.4 1 2.2 2.3 2.2 4v2h11v-2c0-1.7.8-3 2.2-4 3.3-2.3 5.3-5.4 5.3-9.7C33 10.7 27.5 5.5 20 5.5Z"/><path d="M15.5 38h9M16 17.5c0-2.6 1.7-4.3 4-4.3"/></svg></span>
+        <span>little thinker<span class="brand-period">.</span></span>
+      </a>
+      <div class="top-actions">
+        <button class="text-button" id="howBtn" type="button"><span class="help-icon">?</span> How to play</button>
+        <button class="custom-button" id="openCreate" type="button"><span aria-hidden="true">＋</span> Write a question</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-row">
+        <div>
+          <div class="eyebrow"><span class="sparkle">✳</span> A LITTLE SPACE TO THINK</div>
+          <h1>Good questions<br><em>make you curious.</em></h1>
+          <p class="intro-copy">Take your time. Turn a thought over. See where it takes you.</p>
+        </div>
+        <aside class="score-card" aria-label="Your session score">
+          <div class="score-top"><span class="score-icon">✦</span><span>YOUR SESSION</span></div>
+          <div class="score-numbers"><div><strong id="scoreValue">0</strong><span>points</span></div><i></i><div><strong id="streakValue">0</strong><span>streak</span></div></div>
+          <div class="score-foot"><span class="score-dot"></span><span id="sessionNote">Every answer is a good start</span></div>
+        </aside>
+      </section>
+
+      <nav class="category-bar" aria-label="Question category">
+        <span class="category-label">PICK A PATH</span>
+        <div class="category-list" id="categoryList">
+          <button class="category-chip active" data-category="All" type="button">All questions <span>✦</span></button>
+          <button class="category-chip" data-category="Logic" type="button">Logic <span>⌘</span></button>
+          <button class="category-chip" data-category="Wordplay" type="button">Wordplay <span>〰</span></button>
+          <button class="category-chip" data-category="Everyday" type="button">Everyday <span>☼</span></button>
+        </div>
+        <div class="deck-count"><span id="deckCount">10</span> questions in this path</div>
+      </nav>
+
+      <section class="game-layout" aria-label="Question game">
+        <div class="question-card" id="questionCard">
+          <div class="card-topline">
+            <div class="question-meta"><span class="question-number" id="questionNumber">QUESTION 01</span><span class="meta-divider"></span><span class="question-category" id="questionCategory">LOGIC</span></div>
+            <div class="think-clock"><span class="clock-ring">◷</span><span>THINK TIME <strong id="timer">00:00</strong></span></div>
+          </div>
+          <div class="progress-track" aria-label="Question progress"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="question-body">
+            <div class="question-art" aria-hidden="true" id="questionArt"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-sun">?</span><span class="art-star star-one">✳</span><span class="art-star star-two">·</span><span class="art-star star-three">✦</span></div>
+            <div class="prompt-wrap"><div class="prompt-label"><span class="prompt-dot"></span> THE QUESTION</div><h2 id="promptText">Loading your first question…</h2></div>
+          </div>
+          <div class="hint-box" id="hintBox" hidden><span class="hint-icon">☞</span><div><span class="hint-label">A LITTLE NUDGE</span><p id="hintText"></p></div></div>
+          <div class="answer-wrap" id="answerWrap">
+            <label class="answer-label" for="answerInput">YOUR THOUGHTS <span>optional — you can just think it, too</span></label>
+            <div class="answer-entry"><input id="answerInput" type="text" placeholder="Type your answer here…" autocomplete="off"><span class="input-sparkle" aria-hidden="true">✎</span></div>
+          </div>
+          <div class="revealed-answer" id="revealedAnswer" hidden><span class="answer-check">✦</span><div><span class="answer-label">ONE POSSIBLE ANSWER</span><p id="answerText"></p><div class="your-guess" id="yourGuess" hidden></div></div></div>
+          <div class="card-actions" id="thinkActions">
+            <button class="hint-button" id="hintBtn" type="button"><span>☞</span> Give me a hint</button>
+            <div class="action-right"><span class="take-time">No rush <span>·</span> think it through</span><button class="reveal-button" id="revealBtn" type="button">Reveal answer <span>↗</span></button></div>
+          </div>
+          <div class="card-actions grade-actions" id="gradeActions" hidden>
+            <span class="self-check">How did you do?</span>
+            <div class="action-right"><button class="grade-button missed" id="missedBtn" type="button">Not quite <span>↺</span></button><button class="grade-button got-it" id="gotItBtn" type="button">I got it <span>✓</span></button></div>
+          </div>
+          <div class="card-actions next-actions" id="nextActions" hidden>
+            <div class="result-note" id="resultNote"></div><button class="reveal-button" id="nextBtn" type="button">Next question <span>→</span></button>
+          </div>
+        </div>
+        <aside class="side-note">
+          <div class="note-illustration" aria-hidden="true"><span class="leaf leaf-a"></span><span class="leaf leaf-b"></span><span class="leaf leaf-c"></span><span class="note-stem"></span><span class="note-pot"></span></div>
+          <div class="side-note-copy"><span class="side-kicker">A NOTE TO YOUR BRAIN</span><p>There’s no timer running out. Take a breath and enjoy the <em>“aha!”</em> moment.</p></div>
+          <div class="mini-stat"><span>MADE FOR CURIOUS MINDS</span><strong>One question at a time <span>↗</span></strong></div>
+        </aside>
+      </section>
+      <footer class="footer"><span>GIVE YOUR BRAIN A LITTLE PLAY.</span><span>STAY CURIOUS <span class="footer-spark">✳</span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="createModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+      <div class="modal-kicker">MAKE IT YOURS <span>✳</span></div>
+      <h2 id="createTitle">Write a question.</h2>
+      <p class="modal-intro">Add a question to your own little deck. Then see if your player can figure it out.</p>
+      <form id="createForm">
+        <label for="customQuestion">YOUR QUESTION</label><textarea id="customQuestion" rows="3" required maxlength="220" placeholder="What would you like someone to think about?"></textarea>
+        <div class="form-row"><div><label for="customAnswer">THE ANSWER</label><input id="customAnswer" required maxlength="160" placeholder="A possible answer…"></div><div><label for="customCategory">PICK A PATH</label><select id="customCategory"><option>Logic</option><option>Wordplay</option><option>Everyday</option></select></div></div>
+        <label for="customHint">OPTIONAL HINT</label><input id="customHint" maxlength="140" placeholder="A little nudge, if they need one…">
+        <div class="modal-actions"><button class="cancel-button" type="button" data-close>Maybe later</button><button class="reveal-button" type="submit">Add to my deck <span>↗</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <section class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+      <div class="modal-kicker">A TINY GUIDE <span>✳</span></div><h2 id="helpTitle">How to play.</h2>
+      <div class="help-steps"><div><b>01</b><p>Pick a path and read the question. Let your thoughts wander.</p></div><div><b>02</b><p>Write down a guess, or keep it in your head. Ask for a hint anytime.</p></div><div><b>03</b><p>Reveal the answer and be honest with yourself. Your points are just for fun!</p></div></div>
+      <button class="reveal-button help-done" data-close type="button">Sounds good <span>✓</span></button>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
